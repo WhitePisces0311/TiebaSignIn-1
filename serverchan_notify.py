@@ -3,7 +3,7 @@ import urllib.parse
 import urllib.request
 
 
-def send_serverchan(title: str, desp: str, sendkey: str | None = None) -> bool:
+def send_markdown(content: str, title: str = "贴吧签到结果", sendkey: str | None = None) -> bool:
     key = (sendkey or os.getenv("SERVERCHAN_SENDKEY") or "").strip()
     if not key:
         return False
@@ -11,7 +11,7 @@ def send_serverchan(title: str, desp: str, sendkey: str | None = None) -> bool:
     url = f"https://sctapi.ftqq.com/{key}.send"
     data = urllib.parse.urlencode({
         "title": title[:32],
-        "desp": desp,
+        "desp": content[:30000],
     }).encode("utf-8")
 
     req = urllib.request.Request(
